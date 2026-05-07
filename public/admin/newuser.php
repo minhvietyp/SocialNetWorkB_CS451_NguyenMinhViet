@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Create New User</title>
-    <style>body{font-family:Arial,Helvetica,sans-serif;max-width:700px;margin:24px auto;padding:0 12px}label{display:block;margin-top:12px}input,textarea{width:100%;padding:8px;box-sizing:border-box}</style>
+    <link rel="stylesheet" href="/css/newuser.css">
 </head>
 <body>
     <?php include __DIR__ . '/../../includes/menubar.php'; ?>
@@ -73,11 +73,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h1>Create New User</h1>
 
     <?php if ($success): ?>
-        <div style="padding:12px;background:#e6ffed;border:1px solid #8fd19e;margin-bottom:12px">User created successfully. <a href="/socialnet/signin.php">Sign in</a></div>
+        <div class="alert alert-success">User created successfully. <a href="/socialnet/signin.php">Sign in</a></div>
     <?php endif; ?>
 
     <?php if (!empty($errors)): ?>
-        <div style="padding:12px;background:#ffecec;border:1px solid #f1a0a0;margin-bottom:12px">
+        <div class="alert alert-error">
             <strong>Errors:</strong>
             <ul>
                 <?php foreach ($errors as $err): ?>
@@ -103,9 +103,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label for="description">Description (optional)</label>
         <textarea id="description" name="description" rows="4"><?php echo htmlspecialchars($description, ENT_QUOTES, 'UTF-8'); ?></textarea>
 
-        <div style="margin-top:12px">
+        <div class="form-actions">
             <button type="submit">Create User</button>
         </div>
     </form>
 </body>
 </html>
+

@@ -114,3 +114,24 @@ About: linked to About Page
 
 SignOut: linked to SignOut Page 
 
+
+## Run App
+
+Clone the repository from GitHub: `git clone <repository-url>`
+
+cd <project-folder> 
+
+Open XAMPP Control Panel and start the following services
+
+Navigate into the public directory: `cd public`
+
+Start the PHP development server: `C:\xampp\php\php.exe -S localhost:8000`
+
+After the message Development Server started appears, open the following URL in your browser:
+
+`http://localhost:8000/admin/newuser.php`
+
+
+
+
+

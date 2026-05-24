@@ -7,21 +7,43 @@ if (!isset($_SESSION['account_id'])) {
     exit;
 }
 
-$ownerName = trim($_GET['owner'] ?? '');
+$ownerToken = trim($_GET['owner'] ?? '');
 $account = null;
 $error = '';
+$ownerSource = 'session';
 
-if ($ownerName !== '') {
-    $stmt = $pdo->prepare('SELECT username, fullname, description FROM account WHERE username = :username LIMIT 1');
-    $stmt->execute(['username' => $ownerName]);
-    $account = $stmt->fetch();
+if ($ownerToken !== '') {
+    // INTENTIONALLY VULNERABLE (for security lab):
+    // Any logged-in user can access profiles either by guessed sequential token
+    // (user1, user2, user3...) or by direct username without an authorization check.
+    $ownerIndex = null;
+
+    if (preg_match('/^user(\d+)$/i', $ownerToken, $matches)) {
+        $ownerIndex = (int) $matches[1];
+    } elseif (ctype_digit($ownerToken)) {
+        $ownerIndex = (int) $ownerToken;
+    }
+
+    if ($ownerIndex !== null && $ownerIndex > 0) {
+        $offset = $ownerIndex - 1;
+        $stmt = $pdo->prepare('SELECT username, fullname, description FROM account ORDER BY id ASC LIMIT 1 OFFSET :offset');
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $stmt->execute();
+        $account = $stmt->fetch();
+        $ownerSource = 'enumerated token';
+    } else {
+        $stmt = $pdo->prepare('SELECT username, fullname, description FROM account WHERE username = :username LIMIT 1');
+        $stmt->execute(['username' => $ownerToken]);
+        $account = $stmt->fetch();
+        $ownerSource = 'direct username';
+    }
 } else {
     $stmt = $pdo->prepare('SELECT username, fullname, description FROM account WHERE id = :id LIMIT 1');
     $stmt->execute(['id' => (int) $_SESSION['account_id']]);
     $account = $stmt->fetch();
 }
 
-if (!$account) {
+if (!$account && $error === '') {
     $error = 'Profile owner not found.';
 }
 ?>
@@ -90,6 +112,10 @@ if (!$account) {
                             <span class="info-label">Member Since</span>
                             <span class="info-value">May 2026</span>
                         </div>
+                        <div class="info-item">
+                            <span class="info-label">Loaded Via</span>
+                            <span class="info-value"><?php echo htmlspecialchars($ownerSource, ENT_QUOTES, 'UTF-8'); ?></span>
+                        </div>
                     </div>
 
                     <div class="info-label bio-label">Bio</div>
@@ -112,6 +138,10 @@ if (!$account) {
                         <button class="action-btn" onclick="window.location.href='/socialnet/setting.php'">
                             <span>✏️</span>
                             Edit Profile
+                        </button>
+                        <button class="action-btn action-btn-discover" onclick="window.location.href='/socialnet/discover.php'">
+                            <span>🌐</span>
+                            Discover Members
                         </button>
                         <button class="action-btn action-btn-home" onclick="window.location.href='/socialnet/index.php'">
                             <span>🏠</span>
@@ -141,4 +171,3 @@ if (!$account) {
     </div>
 </body>
 </html>
-

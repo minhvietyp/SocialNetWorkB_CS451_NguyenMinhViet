@@ -159,12 +159,15 @@
         }
 
         .feature-item {
+            display: block;
             background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
             padding: 20px;
             border-radius: 12px;
             text-align: center;
             border: 1px solid #e2e8f0;
             transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
         }
 
         .feature-item:hover {
@@ -189,6 +192,31 @@
             font-size: 0.85rem;
             color: #64748b;
             line-height: 1.5;
+        }
+
+        .feature-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .feature-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .feature-link:hover {
+            background: #bfdbfe;
         }
 
         .sidebar-card {

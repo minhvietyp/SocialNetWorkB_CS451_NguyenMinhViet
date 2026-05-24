@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unauthorized Profile Access Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #7bc6cc 0%, #be93c5 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+            max-width: 620px;
+        }
+        h1 {
+            margin-top: 0;
+            color: #222;
+        }
+        p, li {
+            color: #444;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 12px;
+            margin-right: 8px;
+            background: #2879c9;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background: #1d62a2;
+        }
+        .info {
+            background: #eef7ff;
+            padding: 14px;
+            border-radius: 6px;
+            margin-top: 18px;
+        }
+        code {
+            background: #f3f3f3;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Unauthorized Profile Access Demo</h1>
+        <p>This is not a classic CSRF demo. It demonstrates that a logged-in user can request another user's profile by changing the <code>owner</code> query string.</p>
+
+        <a class="btn" href="http://localhost:8000/socialnet/profile.php?owner=user2">Open by userX</a>
+        <a class="btn" href="http://localhost:8000/socialnet/profile.php?owner=demo12345">Open by Username</a>
+
+        <div class="info">
+            <strong>[LAB INFO - Authorization Demo]</strong>
+            <ul>
+                <li>Log in as one account on SocialNet first.</li>
+                <li>Use <code>owner=user2</code> if you only know a predictable sequential token.</li>
+                <li>Use <code>owner=demo12345</code> if you know the victim username directly.</li>
+                <li>If another user's profile appears, the application is missing a proper authorization check.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

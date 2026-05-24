@@ -72,6 +72,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     <h1>Create New User</h1>
 
+    <div class="alert" style="margin-bottom:16px;">
+        <strong>ATT-3 Lab Target:</strong> This page is the current account-creation endpoint used in the ATT-3 CSRF lab. It accepts predictable <code>POST</code> fields and does not validate a CSRF token.
+    </div>
+
     <?php if ($success): ?>
         <div class="alert alert-success">User created successfully. <a href="/socialnet/signin.php">Sign in</a></div>
     <?php endif; ?>
@@ -105,6 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div class="form-actions">
             <button type="submit">Create User</button>
+            <a href="/socialnet/bonus.php" style="display:inline-block;margin-left:10px;padding:10px 16px;background:#f3f4f6;color:#374151;text-decoration:none;border-radius:8px;border:1px solid #d1d5db;">Open ATT-3 Lure</a>
         </div>
     </form>
 </body>

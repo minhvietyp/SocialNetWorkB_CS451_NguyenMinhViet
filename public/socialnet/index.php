@@ -106,6 +106,7 @@ $fullname = $_SESSION['fullname'] ?? '';
                         <p>@<?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?></p>
                     </div>
                 </div>
+
             </div>
 
             <div class="sidebar">
@@ -123,6 +124,10 @@ $fullname = $_SESSION['fullname'] ?? '';
                         <a href="/admin/newuser.php" class="action-btn">
                             <span>➕</span>
                             Add Connection
+                        </a>
+                        <a href="/socialnet/profile-reward.php" class="action-btn">
+                            <span>🎁</span>
+                            Claim Reward
                         </a>
                     </div>
                 </div>

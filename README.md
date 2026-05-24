@@ -131,7 +131,37 @@ After the message Development Server started appears, open the following URL in 
 
 `http://localhost:8000/admin/newuser.php`
 
+## Lab Pages
 
+This repository includes in-project pages for security lab exercises.
+If your PHP server is started from the `public` directory, open:
 
+- `http://localhost:8000/socialnet/profile-reward.php`
+  ATT-2 in-app CSRF lure that forges a bio update against `/socialnet/setting.php`
 
+- `http://localhost:8000/socialnet/setting.php`
+  ATT-2 vulnerable bio update endpoint
 
+- `http://localhost:8000/socialnet/bonus.php`
+  ATT-3 in-app lure that submits starter-account data to `/admin/newuser.php`
+
+- `http://localhost:8000/admin/newuser.php`
+  ATT-3 vulnerable account-creation endpoint
+
+- `http://localhost:8000/socialnet/setting-lab.php?mode=vuln`
+  Demonstrates SQL Injection ATT-3 using a merged `UPDATE` query on profile descriptions
+
+- `http://localhost:8000/socialnet/search-lab.php?mode=vuln`
+  Demonstrates SQL Injection ATT-4 using a merged `SELECT` query for public profile lookup and broader result disclosure
+
+- `http://localhost:8000/socialnet/hash-lab.php`
+  Generates password hashes for the SQL Injection ATT-5 authentication lab and supplies the demo hash used in the forged-row comparison
+
+- `http://localhost:8000/socialnet/signin-lab.php?mode=vuln`
+  Demonstrates SQL Injection ATT-5 using a merged login lookup query, with a controlled forged-row comparison and fixed-mode contrast
+
+- `http://localhost:8000/socialnet/xss-lab.php`
+  Walks through ATT-6 using the existing bio field as stored input and compares a vulnerable raw render path against the fixed encoded output path, with session-cookie mitigation notes
+
+- `http://localhost:8000/socialnet/session-fixation-lab.php`
+  Walks through ATT-7 by showing the guest session identifier, then comparing a vulnerable login flow that preserves the same ID against a fixed flow that regenerates it after authentication

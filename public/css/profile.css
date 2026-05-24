@@ -253,6 +253,11 @@
             margin-top: 10px;
         }
 
+        .action-btn-discover {
+            background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%);
+            margin-top: 10px;
+        }
+
         .profile-stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;

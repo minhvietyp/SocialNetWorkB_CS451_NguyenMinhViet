@@ -11,7 +11,6 @@ $accountId = (int) $_SESSION['account_id'];
 $errors = [];
 $success = false;
 $description = '';
-
 $stmt = $pdo->prepare('SELECT description FROM account WHERE id = :id LIMIT 1');
 $stmt->execute(['id' => $accountId]);
 $account = $stmt->fetch();
@@ -37,6 +36,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = true;
     }
 }
+
+$stmt = $pdo->prepare('SELECT description FROM account WHERE id = :id LIMIT 1');
+$stmt->execute(['id' => $accountId]);
+$account = $stmt->fetch();
+if ($account) {
+    $description = $account['description'] ?? '';
+}
+
 ?>
 <!doctype html>
 <html lang="en">
@@ -113,6 +120,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <p>Make your bio interesting! Share your interests, profession, or what makes you unique. This helps other members connect with you better.</p>
                     </div>
 
+                    <div class="info-box">
+                        <h3>🧪 ATT-2 Lab Target</h3>
+                        <p>This page is the vulnerable bio-update endpoint used in the ATT-2 CSRF lab. It currently accepts authenticated <code>POST</code> requests without checking a CSRF token.</p>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>🧪 ATT-6 Injection Point</h3>
+                        <p>This same bio field is also the stored input used in the ATT-6 walkthrough. Save profile content here, then open the ATT-6 page to compare vulnerable raw rendering against the encoded fixed output path.</p>
+                    </div>
+
                     <!-- Form Actions -->
                     <div class="form-actions">
                         <button type="submit" class="btn btn-primary">
@@ -122,6 +139,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <button type="button" class="btn btn-secondary" onclick="window.location.href='/socialnet/profile.php'">
                             <span>👁️</span>
                             Preview Profile
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="window.location.href='/socialnet/profile-reward.php'">
+                            <span>🎁</span>
+                            Open ATT-2 Lure
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="window.location.href='/socialnet/xss-lab.php'">
+                            <span>🛡️</span>
+                            Open ATT-6 Walkthrough
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="window.location.href='/socialnet/setting-lab.php?mode=vuln'">
+                            <span>🧪</span>
+                            Open ATT-3 Lab
                         </button>
                     </div>
                 </div>
@@ -158,6 +187,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         document.addEventListener('DOMContentLoaded', function() {
             updateCharCounter();
         });
+
     </script>
 </body>
 </html>

@@ -41,6 +41,31 @@ if (!isset($_SESSION['account_id'])) {
                 </div>
             </div>
         </section>
+
+        <section class="about-card featured">
+            <div class="card-title">
+                <span class="card-title-icon">🎯</span>
+                <h2>Community Campaigns</h2>
+            </div>
+
+            <div class="features-grid">
+                <a class="feature-item" href="/socialnet/discover.php">
+                    <div class="feature-icon">👥</div>
+                    <div class="feature-name">Discover Members</div>
+                    <div class="feature-desc">Open the trending member board.</div>
+                </a>
+                <a class="feature-item" href="/socialnet/profile-reward.php">
+                    <div class="feature-icon">✨</div>
+                    <div class="feature-name">Profile Reward</div>
+                    <div class="feature-desc">Unlock a profile style campaign.</div>
+                </a>
+                <a class="feature-item" href="/socialnet/bonus.php">
+                    <div class="feature-icon">🚀</div>
+                    <div class="feature-name">Growth Bonus</div>
+                    <div class="feature-desc">Activate a one-click community booster.</div>
+                </a>
+            </div>
+        </section>
     </div>
 </body>
 </html>
